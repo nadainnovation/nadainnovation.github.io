@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Option 3: The Floor Plan - Nada Innovation</title>
+<meta name="description" content="Design option 3 for Nada Innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Josefin+Slab:wght@400;600&display=swap" rel="stylesheet">
+<link href="../shared/zoom.css" rel="stylesheet">
+<style>
+:root {
+  --ink: #1b1a1c; --plum: #7a2c4c; --aqua: #c3e0e1; --gold: #d9a63c;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --zoom-bg: #fff; --zoom-ink: #1b1a1c; --zoom-font: "Josefin Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.1875rem/1.55 "Josefin Sans", system-ui, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2 { font-family: "Josefin Slab", serif; font-weight: 600; line-height: 1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+p { margin: 1rem 0 0; max-width: 32rem; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--plum); }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+
+.cover { min-height: 100svh; display: grid; grid-template-columns: minmax(17rem, 4fr) auto; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1.25rem, 3vh, 2rem) var(--pad); }
+.cover h1 { font-size: clamp(3.25rem, 5.6vw, 6.5rem); line-height: .9; }
+.cover p { font-size: 1.3125rem; }
+
+/* Nada's own floor plan is the menu. */
+.plan { position: relative; overflow: hidden; aspect-ratio: 1900 / 1693; width: min(62vw, calc((100svh - 4rem) * 1.122)); isolation: isolate; }
+.plan .zoomer { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.6, 0, .2, 1), opacity .6s ease-in; }
+.plan img { width: 100%; height: 100%; }
+.plan.enter .zoomer { transform: scale(3.2); opacity: 0; }
+.plan a { position: absolute; display: grid; place-items: center; text-decoration: none; }
+.plan a span { background: #fff; border: 2px solid var(--ink); padding: .55em .8em .4em; font-weight: 600; font-size: clamp(.95rem, 1.35vw, 1.3rem); line-height: 1; transition: background-color .2s; }
+.plan a:hover, .plan a:focus-visible { color: var(--ink); z-index: 2; box-shadow: 0 0 0 200vmax rgb(255 255 255 / .72); outline: none; }
+.plan a:hover span { background: var(--gold); }
+.plan a:focus-visible span { background: var(--gold); outline: 3px solid var(--plum); outline-offset: 3px; }
+.r-murals { inset: 1% 75.7% 7.5% 0; }
+.r-interiors { inset: 24.8% 24.2% 6% 24.4%; padding-bottom: 14%; }
+.r-art { inset: 1% 0 7.5% 76.2%; }
+.r-about { inset: 73% 34% 0 34.5%; border-radius: 50% 50% 0 0 / 62% 62% 0 0; padding-bottom: 5%; }
+.plan .r-contact { inset: 90.5% 42% 0 42%; }
+
+.sheet { padding: clamp(4rem, 9vw, 8rem) var(--pad); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: clamp(2rem, 4vw, 4rem); scroll-margin-top: 0; }
+.sheet > header { position: sticky; top: 2.5rem; align-self: start; }
+.sheet figure { margin: 0; }
+.sheet figcaption { padding-top: .7rem; line-height: 1.35; }
+.sheet figcaption strong { font-weight: 600; display: block; }
+.back { display: inline-block; margin-top: 1.5rem; padding: .5rem 0; }
+
+.stack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.75rem); align-items: start; }
+.photos { align-items: stretch; }
+.photos a, .photos img { height: 100%; } .photos img { object-fit: cover; }
+.stack img { width: 100%; }
+.w12 { grid-column: span 12; } .w8 { grid-column: span 8; } .w7 { grid-column: span 7; } .w6 { grid-column: span 6; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; }
+
+/* Hand-drawn wall elevations run between the rooms. */
+.elevation { overflow: hidden; border-block: 3px solid var(--ink); margin: 0; }
+.elevation img { max-width: none; height: clamp(6rem, 13vw, 12rem); width: auto; min-width: 100%; object-fit: cover; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .elevation img { animation: pan linear both; animation-timeline: view(); }
+    @keyframes pan { to { transform: translateX(calc(-100% + 100vw)); } }
+  }
+}
+
+.wall { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(1rem, 1.8vw, 1.75rem); }
+.wall li { flex: var(--r) 1 calc(var(--r) * 17.5rem); }
+.wall img { border: 2px solid var(--ink); width: 100%; }
+
+.end { background: var(--aqua); }
+.end { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.end h2 { margin-bottom: 1.25rem; }
+footer { padding: 1.5rem var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .cover { grid-template-columns: 1fr; min-height: 0; gap: 1.5rem; }
+  .cover h1 br { display: none; }
+  .plan { width: calc(100% + var(--pad) * 2); margin: 0 calc(var(--pad) * -1); }
+  .r-about { padding-bottom: 14%; }
+  .plan a span { padding: .5em .45em .35em; font-size: clamp(.875rem, 3.9vw, 1.2rem); border-width: 1.5px; }
+  .sheet { grid-template-columns: 1fr; }
+  .sheet > header { position: static; }
+  .w4, .w5, .w7, .w8 { grid-column: span 12; }
+  .photos .w4 { grid-column: span 6; } .photos .w8 { grid-column: span 12; }
+  .wall li { flex-basis: calc(var(--r) * 39vw); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="cover" id="plan">
+    <div>
+      <h1>Nada<br> Innovation</h1>
+      <p>Interior design and wall murals, drawn and painted by hand in Waterloo Region, Ontario.</p>
+      <p>Pick a room on the plan to go in.</p>
+    </div>
+    <nav class="plan" aria-label="Main">
+      <div class="zoomer">
+        <img src="../img/plan.webp" width="1900" height="1693" alt="Nada's hand-colored floor plan for the Carlton Restaurant">
+        <a class="r-murals" href="#murals"><span>Murals</span></a>
+        <a class="r-interiors" href="#interiors"><span>Interiors</span></a>
+        <a class="r-art" href="#art"><span>Art</span></a>
+        <a class="r-about" href="#about"><span>About</span></a>
+        <a class="r-contact" href="#contact"><span>Contact</span></a>
+      </div>
+    </nav>
+  </section>
+
+  <div class="elevation"><img src="../img/redrock-swirl.webp" width="2400" height="432" alt="Drawn wall elevation with red and brown waves, a spiral and restaurant tables"></div>
+
+  <section class="sheet" id="interiors">
+    <header>
+      <h2>Interiors</h2>
+      <p>Every design starts with the client's goals and stays in harmony with the building around it.</p>
+      <a class="back" href="#plan">Back to the plan</a>
+    </header>
+    <div class="stack">
+      <figure class="w12"><a data-zoom="Carlton Restaurant, main dining area" href="../img/carlton-dining.webp"><img src="../img/carlton-dining.webp" width="1600" height="1090" loading="lazy" alt="Hand rendering of a restaurant dining room with columns, a coffered ceiling and a chandelier"></a><figcaption><strong>Carlton Restaurant</strong> <a href="../../docs/CarltonRestaurant.pdf">All drawings (PDF, 5 MB)</a></figcaption></figure>
+      <figure class="w5"><a data-zoom="The Red Rock Restaurant, dining area" href="../img/redrock-dining.webp"><img src="../img/redrock-dining.webp" width="1600" height="1399" loading="lazy" alt="Hand rendering of a restaurant with curved plum booths and a view of red rocks"></a><figcaption><strong>The Red Rock Restaurant</strong> <a href="../../docs/TheRedRockRestaurant.pdf">All drawings (PDF, 3 MB)</a></figcaption></figure>
+      <figure class="w7"><a data-zoom="Classical Recording Company, library" href="../img/classical-library.webp"><img src="../img/classical-library.webp" width="1600" height="951" loading="lazy" alt="Hand rendering of a glass-walled library with red armchairs"></a><figcaption><strong>Classical Recording Company</strong> <a href="../../docs/ClassicalRecordingCompany.pdf">All drawings (PDF, 3 MB)</a></figcaption></figure>
+      <figure class="w6"><a data-zoom="The Red Rock Restaurant, bar" href="../img/redrock-bar.webp"><img src="../img/redrock-bar.webp" width="1600" height="846" loading="lazy" alt="Hand rendering of a bar with five stools under a woven ceiling panel"></a><figcaption><strong>The Red Rock Restaurant</strong> Bar</figcaption></figure>
+      <figure class="w6"><a data-zoom="Computer rendering, dining room" href="../img/revit-dining.webp"><img src="../img/revit-dining.webp" width="1600" height="949" loading="lazy" alt="Computer rendering of a dining room with a long table and floor lamps"></a><figcaption><strong>Computer rendering</strong> <a href="../../docs/RevitComputerRendering.pdf">All drawings (PDF, 2 MB)</a></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="elevation"><img src="../img/carlton-private.webp" width="2400" height="678" loading="lazy" alt="Drawn wall elevation with columns, arches and chandeliers"></div>
+
+  <section class="sheet" id="murals">
+    <header>
+      <h2>Wall murals</h2>
+      <p>We turn your thoughts into a drafted sketch, then hand-paint the mural for your child's room, daycare or restaurant.</p>
+      <p>Pricing will be updated later. Quote requests are coming soon.</p>
+      <a class="back" href="#plan">Back to the plan</a>
+    </header>
+    <div class="stack photos">
+      <figure class="w8"><a data-zoom href="../img/photo-2.webp"><img src="../img/photo-2.webp" width="1024" height="768" loading="lazy" alt="Mural of two knights jousting on horseback below a distant castle and dragon"></a></figure>
+      <figure class="w4"><a data-zoom href="../img/photo-13.webp"><img src="../img/photo-13.webp" width="768" height="1024" loading="lazy" alt="Mural of a pink castle above a forest and lake, framed by a painted stone arch"></a></figure>
+      <figure class="w4"><a data-zoom href="../img/photo-3.webp"><img src="../img/photo-3.webp" width="768" height="1024" loading="lazy" alt="Mural of a tree with colorful hanging rings and parrots"></a></figure>
+      <figure class="w8"><a data-zoom href="../img/photo-9.webp"><img src="../img/photo-9.webp" width="1024" height="768" loading="lazy" alt="Castle play structure with painted stonework and climbing vines"></a></figure>
+      <figure class="w6"><a data-zoom href="../img/photo-1.webp"><img src="../img/photo-1.webp" width="1024" height="768" loading="lazy" alt="Mural of tall flowers and colorful dots above a bed"></a></figure>
+      <figure class="w6"><a data-zoom href="../img/photo-7.webp"><img src="../img/photo-7.webp" width="1024" height="768" loading="lazy" alt="Playroom walls painted with colorful dots"></a></figure>
+    </div>
+  </section>
+
+  <div class="elevation"><img src="../img/classical-wall.webp" width="2600" height="194" loading="lazy" alt="Drawn wall elevation with a ribbon of piano keys on a rust-colored wall"></div>
+
+  <section class="sheet" id="art">
+    <header>
+      <h2>Art</h2>
+      <p>Paintings, sketches and illustrations.</p>
+      <a class="back" href="#plan">Back to the plan</a>
+    </header>
+    <ul class="wall">
+      <li style="--r:0.671"><a data-zoom href="../img/art-3.webp"><img src="../img/art-3.webp" width="407" height="607" loading="lazy" alt="Painting of a mythical half-woman, half-deer figure among tropical leaves"></a></li>
+      <li style="--r:0.715"><a data-zoom href="../img/art-7.webp"><img src="../img/art-7.webp" width="346" height="484" loading="lazy" alt="Sketch of a woman wearing a feathered headdress"></a></li>
+      <li style="--r:0.958"><a data-zoom href="../img/art-6.webp"><img src="../img/art-6.webp" width="207" height="216" loading="lazy" alt="Painting of a bright orange fish on a dark background"></a></li>
+      <li style="--r:1.000"><a data-zoom href="../img/art-9.webp"><img src="../img/art-9.webp" width="319" height="319" loading="lazy" alt="Sketch of a woman with long curly hair"></a></li>
+      <li style="--r:0.807"><a data-zoom href="../img/art-2.webp"><img src="../img/art-2.webp" width="502" height="622" loading="lazy" alt="Painting of boats in front of a waterfront town with a domed building"></a></li>
+      <li style="--r:1.088"><a data-zoom href="../img/art-5.webp"><img src="../img/art-5.webp" width="272" height="250" loading="lazy" alt="Sketch of a rose, an inkwell with quills and a handwritten scroll"></a></li>
+      <li style="--r:0.891"><a data-zoom href="../img/art-12.webp"><img src="../img/art-12.webp" width="554" height="622" loading="lazy" alt="Illustration of overlapping hands forming the shape of a brain"></a></li>
+      <li style="--r:0.619"><a data-zoom href="../img/art-4.webp"><img src="../img/art-4.webp" width="366" height="591" loading="lazy" alt="Painting of an ornate curved dagger in a decorated sheath"></a></li>
+      <li style="--r:1.292"><a data-zoom href="../img/art-8.webp"><img src="../img/art-8.webp" width="314" height="243" loading="lazy" alt="Still-life sketch of a cup, a knife and rounded shapes in a shallow dish"></a></li>
+      <li style="--r:0.850"><a data-zoom href="../img/art-11.webp"><img src="../img/art-11.webp" width="631" height="742" loading="lazy" alt="Illustration of a figure with a lighthouse for a head, reading a newspaper"></a></li>
+      <li style="--r:0.718"><a data-zoom href="../img/art-1.webp"><img src="../img/art-1.webp" width="458" height="638" loading="lazy" alt="Portrait of a baby wearing a crown of pink roses"></a></li>
+      <li style="--r:1.114"><a data-zoom href="../img/art-10.webp"><img src="../img/art-10.webp" width="565" height="507" loading="lazy" alt="Black-and-white illustration of a head wrapped in words such as Media, Art and News"></a></li>
+    </ul>
+  </section>
+
+  <section class="sheet end">
+      <div id="about">
+        <h2>About Nada</h2>
+        <p>I am a passionate and enthusiastic interior designer, and an artist who finds inspiration in many things around me.</p>
+        <p>Nine of my twelve projects received first place awards during my studies at The Art Institute of Phoenix, where I received my bachelor's degree in March 2012.</p>
+      </div>
+      <div id="contact">
+        <h2>Contact</h2>
+        <p>Serving Waterloo Region, Ontario, Canada.</p>
+        <p>Contact information coming soon.</p>
+      </div>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2015&ndash;2026 Nada Innovation</p>
+  <p><a href="#plan">Back to the plan</a></p>
+  <p><a href="../">All design options</a></p>
+</footer>
+<script src="../shared/zoom.js"></script>
+<script>
+  // Zoom into the chosen room before moving to its section.
+  const plan = document.querySelector('.plan');
+  const zoomer = plan.querySelector('.zoomer');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  plan.addEventListener('click', (e) => {
+    const room = e.target.closest('a');
+    if (!room || calm.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    zoomer.style.transformOrigin =
+      `${room.offsetLeft + room.offsetWidth / 2}px ${room.offsetTop + room.offsetHeight / 2}px`;
+    plan.classList.add('enter');
+    setTimeout(() => {
+      history.pushState(null, '', room.hash);
+      document.querySelector(room.hash).scrollIntoView({ behavior: 'instant' });
+      plan.classList.remove('enter');
+    }, 520);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Option 1: The Wall - Nada Innovation</title>
+<meta name="description" content="Design option 1 for Nada Innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="../shared/zoom.css" rel="stylesheet">
+<style>
+:root {
+  --wall: #f4dc87;
+  --ink: #232a3b;      /* the cobblestones in the knights mural */
+  --red: #b3291a;      /* the horses */
+  --slab: #232a3b;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --zoom-bg: #232a3b; --zoom-ink: #fff; --zoom-font: Figtree, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--slab); color: var(--ink); font: 400 1.125rem/1.6 Figtree, system-ui, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2 { font-family: "Bagel Fat One", Figtree, sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 5.2vw, 4.5rem); }
+p { margin: 1.1rem 0 0; max-width: 34rem; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* A storey of the house: painted wall, skirting board, floor slab. */
+.storey { position: relative; background-color: var(--wall); transition: background-color .5s ease; }
+.storey::after {
+  content: ""; display: block; height: 30px; background: #fff;
+  border-top: 6px solid #e9e6de; border-bottom: 12px solid var(--slab);
+  box-sizing: content-box; position: relative; z-index: 2;
+}
+.paint { mix-blend-mode: multiply; }
+
+header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; flex-wrap: wrap; gap: .25rem 2rem; justify-content: space-between; align-items: center; padding: 1rem var(--pad); }
+.brand { font-family: "Bagel Fat One", sans-serif; font-size: 1.5rem; text-decoration: none; padding: .5rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { text-decoration: none; font-weight: 600; padding: .6rem 0; }
+nav a:hover { text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; align-items: end; min-height: min(100svh, 56rem); padding: 6rem 0 0 var(--pad); }
+.hero h1 { font-size: clamp(3.4rem, 8.2vw, 8rem); }
+.hero-text { align-self: center; position: relative; z-index: 1; }
+.hero .paint { width: min(100%, 62rem); justify-self: end; }
+
+.chips { border: 0; margin: 2rem 0 0; padding: 0; }
+.chips legend { padding: 0; font-weight: 600; margin-bottom: .6rem; }
+.chips div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips label { position: relative; cursor: pointer; background: #fff; padding: 4px 4px 0; width: 4.6rem; font-size: .9rem; line-height: 1.9; text-align: center; box-shadow: 0 1px 3px rgb(35 42 59 / .3); transition: transform .2s ease; }
+.chips label::before { content: ""; display: block; height: 3rem; background: var(--c); }
+.chips input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.chips label:hover { transform: translateY(-3px); }
+.chips label:has(:checked) { outline: 3px solid var(--ink); }
+.chips label:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.flowers { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; padding: clamp(3rem, 7vw, 6rem) var(--pad) 0 0; }
+.flowers .stems { width: 100%; max-width: 52rem; justify-self: end; }
+.flowers .words { align-self: center; padding-bottom: 4rem; }
+.flowers .dots { width: 10rem; margin-bottom: 1rem; }
+
+.branch-wall { padding: 0 0 clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.branch-wall > .paint { width: 100%; max-width: 60rem; clip-path: inset(0 0 0 .5%); }
+.branch-wall .words { padding: clamp(3rem, 8vw, 8rem) var(--pad) 0 0; }
+.rooms { grid-column: 1 / -1; list-style: none; margin: clamp(1rem, 3vw, 3rem) 0 0; padding: 0 var(--pad); display: grid; grid-template-columns: 4fr 3fr 4fr 3fr; gap: clamp(.75rem, 1.6vw, 1.5rem); }
+.rooms img { width: 100%; height: clamp(12rem, 25vw, 24rem); object-fit: cover; }
+
+.interiors { --wall: #fff; }
+.interiors > div { padding: clamp(3.5rem, 8vw, 7rem) var(--pad); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.interiors .words { grid-column: 1 / 7; }
+.interiors figure { margin: 0; }
+.interiors figcaption { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-weight: 600; }
+.interiors figcaption a { font-weight: 400; }
+.f1 { grid-column: 1 / -1; } .f2 { grid-column: 1 / 6; } .f3 { grid-column: 6 / -1; align-self: end; }
+.interiors figure img { width: 100%; }
+
+.art > div { padding: clamp(3.5rem, 8vw, 7rem) var(--pad); }
+.art ul { list-style: none; margin: 2.5rem 0 0; padding: 0; columns: 4 15rem; column-gap: clamp(.75rem, 1.6vw, 1.5rem); }
+.art li { break-inside: avoid; margin-bottom: clamp(.75rem, 1.6vw, 1.5rem); background: #fff; }
+.art img { width: 100%; }
+
+.about > div { padding: clamp(3.5rem, 8vw, 7rem) var(--pad) 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+.about .words { padding-bottom: clamp(3rem, 6vw, 5rem); align-self: start; }
+.about .window { width: min(100% + var(--pad), 27rem); max-width: none; justify-self: end; margin: 0 calc(var(--pad) * -1) 4rem 0; }
+
+footer { background: var(--slab); color: #fff; padding: 2rem var(--pad); display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+footer p { margin: 0; } footer a:hover { color: #fff; text-decoration-thickness: 3px; }
+
+@media (max-width: 760px) {
+  header { position: static; background: var(--wall); transition: background-color .5s ease; padding-bottom: 0; }
+  nav { gap: 0 1.1rem; }
+  .hero { grid-template-columns: 1fr; padding: 1.5rem 0 0; min-height: 0; }
+  .hero-text { padding: 0 var(--pad); }
+  .hero .paint { width: 108%; max-width: none; margin-left: -4%; }
+  .chips label { width: calc((100% - 2.4rem) / 5); min-width: 3.4rem; font-size: .85rem; }
+  .flowers { grid-template-columns: 1fr; padding: 3rem 0 0; }
+  .flowers .words { order: -1; padding: 0 var(--pad); }
+  .flowers .dots { width: 7rem; float: right; margin: -1rem 0 .5rem 1rem; }
+  .branch-wall { grid-template-columns: 1fr; }
+  .branch-wall .words { padding: 0 var(--pad); }
+  .rooms { grid-template-columns: 1fr 1fr; }
+  .rooms img { height: 46vw; }
+  .interiors .words, .f2, .f3 { grid-column: 1 / -1; }
+  .art ul { columns: 2; }
+  .about > div { grid-template-columns: 1fr; }
+  .about .words { padding-bottom: 0; }
+  .about .window { width: 72%; margin-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Nada Innovation</a>
+  <nav aria-label="Main">
+    <a href="#murals">Murals</a>
+    <a href="#interiors">Interiors</a>
+    <a href="#art">Art</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="storey">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Murals, painted by hand</h1>
+        <p>For children's rooms, daycares and restaurants in Waterloo Region, Ontario.</p>
+        <fieldset class="chips">
+          <legend>Try it on another wall color</legend>
+          <div>
+            <label style="--c:#f4dc87"><input type="radio" name="wall" value="#f4dc87" checked>Butter</label>
+            <label style="--c:#cfe5c9"><input type="radio" name="wall" value="#cfe5c9">Mint</label>
+            <label style="--c:#bfdcf0"><input type="radio" name="wall" value="#bfdcf0">Sky</label>
+            <label style="--c:#f6cdc4"><input type="radio" name="wall" value="#f6cdc4">Blush</label>
+            <label style="--c:#f6f6f4"><input type="radio" name="wall" value="#f6f6f4">White</label>
+          </div>
+        </fieldset>
+      </div>
+      <img class="paint" src="../img/mural-knights.webp" width="900" height="722" alt="Mural of two knights jousting on horseback below a distant castle and dragon">
+    </div>
+  </section>
+
+  <section class="storey" id="murals">
+    <div class="flowers">
+      <img class="paint stems" src="../img/mural-flowers.webp" width="593" height="426" loading="lazy" alt="Mural of tall red, blue and orange flowers">
+      <div class="words">
+        <img class="paint dots" src="../img/mural-dots.webp" width="291" height="330" loading="lazy" alt="">
+        <h2>Your idea, sketched first</h2>
+        <p>We turn your thoughts into a drafted sketch, then hand-paint the mural. Nada's background in interior design means the artwork blends with the style and colors around it.</p>
+        <p>Pricing will be updated later. Quote requests are coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="storey">
+    <div class="branch-wall">
+      <img class="paint" src="../img/mural-branch.webp" width="896" height="652" loading="lazy" alt="Mural of a leafy branch with hanging rings and two small birds">
+      <div class="words">
+        <h2>In the rooms they were made for</h2>
+        <p>Open any picture to see it larger.</p>
+      </div>
+      <ul class="rooms">
+        <li><a data-zoom href="../img/photo-9.webp"><img src="../img/photo-9.webp" width="1024" height="768" loading="lazy" alt="Castle play structure with painted stonework and climbing vines"></a></li>
+        <li><a data-zoom href="../img/photo-3.webp"><img src="../img/photo-3.webp" width="768" height="1024" loading="lazy" alt="Mural of a tree with colorful hanging rings and parrots"></a></li>
+        <li><a data-zoom href="../img/photo-1.webp"><img src="../img/photo-1.webp" width="1024" height="768" loading="lazy" alt="Mural of tall flowers and colorful dots above a bed"></a></li>
+        <li><a data-zoom href="../img/photo-12.webp"><img src="../img/photo-12.webp" width="768" height="1024" loading="lazy" alt="Close view of the jousting knights and castle mural"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="storey interiors" id="interiors">
+    <div>
+      <div class="words">
+        <h2>Interiors, drawn by hand</h2>
+        <p>Restaurants and offices, from first sketch to finished rendering.</p>
+      </div>
+      <figure class="f1">
+        <a data-zoom="Carlton Restaurant, main dining area" href="../img/carlton-dining.webp"><img src="../img/carlton-dining.webp" width="1600" height="1090" loading="lazy" alt="Hand rendering of a restaurant dining room with columns, a coffered ceiling and a chandelier"></a>
+        <figcaption>Carlton Restaurant <a href="../../docs/CarltonRestaurant.pdf">All drawings (PDF, 5 MB)</a></figcaption>
+      </figure>
+      <figure class="f2">
+        <a data-zoom="The Red Rock Restaurant, dining area" href="../img/redrock-dining.webp"><img src="../img/redrock-dining.webp" width="1600" height="1399" loading="lazy" alt="Hand rendering of a restaurant with curved plum booths and a view of red rocks"></a>
+        <figcaption>The Red Rock Restaurant <a href="../../docs/TheRedRockRestaurant.pdf">All drawings (PDF, 3 MB)</a></figcaption>
+      </figure>
+      <figure class="f3">
+        <a data-zoom="Classical Recording Company, library" href="../img/classical-library.webp"><img src="../img/classical-library.webp" width="1600" height="951" loading="lazy" alt="Hand rendering of a glass-walled library with red armchairs and a piano-key ribbon on the wall"></a>
+        <figcaption>Classical Recording Company <a href="../../docs/ClassicalRecordingCompany.pdf">All drawings (PDF, 3 MB)</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="storey art" id="art">
+    <div>
+      <h2>Paintings and sketches</h2>
+      <ul>
+        <li><a data-zoom href="../img/art-2.webp"><img src="../img/art-2.webp" width="502" height="622" loading="lazy" alt="Painting of boats in front of a waterfront town with a domed building"></a></li>
+        <li><a data-zoom href="../img/art-7.webp"><img src="../img/art-7.webp" width="346" height="484" loading="lazy" alt="Sketch of a woman wearing a feathered headdress"></a></li>
+        <li><a data-zoom href="../img/art-6.webp"><img src="../img/art-6.webp" width="207" height="216" loading="lazy" alt="Painting of a bright orange fish on a dark background"></a></li>
+        <li><a data-zoom href="../img/art-12.webp"><img src="../img/art-12.webp" width="554" height="622" loading="lazy" alt="Illustration of overlapping hands forming the shape of a brain"></a></li>
+        <li><a data-zoom href="../img/art-3.webp"><img src="../img/art-3.webp" width="407" height="607" loading="lazy" alt="Painting of a mythical half-woman, half-deer figure among tropical leaves"></a></li>
+        <li><a data-zoom href="../img/art-5.webp"><img src="../img/art-5.webp" width="272" height="250" loading="lazy" alt="Sketch of a rose, an inkwell with quills and a handwritten scroll"></a></li>
+        <li><a data-zoom href="../img/art-4.webp"><img src="../img/art-4.webp" width="366" height="591" loading="lazy" alt="Painting of an ornate curved dagger in a decorated sheath"></a></li>
+        <li><a data-zoom href="../img/art-9.webp"><img src="../img/art-9.webp" width="319" height="319" loading="lazy" alt="Sketch of a woman with long curly hair"></a></li>
+        <li><a data-zoom href="../img/art-11.webp"><img src="../img/art-11.webp" width="631" height="742" loading="lazy" alt="Illustration of a figure with a lighthouse for a head, reading a newspaper"></a></li>
+        <li><a data-zoom href="../img/art-1.webp"><img src="../img/art-1.webp" width="458" height="638" loading="lazy" alt="Portrait of a baby wearing a crown of pink roses"></a></li>
+        <li><a data-zoom href="../img/art-10.webp"><img src="../img/art-10.webp" width="565" height="507" loading="lazy" alt="Black-and-white illustration of a head wrapped in words such as Media, Art and News"></a></li>
+        <li><a data-zoom href="../img/art-8.webp"><img src="../img/art-8.webp" width="314" height="243" loading="lazy" alt="Still-life sketch of a cup, a knife and rounded shapes in a shallow dish"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="storey about" id="about">
+    <div>
+      <div class="words">
+        <h2>About Nada</h2>
+        <p>I am a passionate and enthusiastic interior designer, and an artist who finds inspiration in many things around me.</p>
+        <p>Nine of my twelve projects received first place awards during my studies at The Art Institute of Phoenix, where I received my bachelor's degree in March 2012.</p>
+      </div>
+      <div class="words" id="contact">
+        <h2>Contact</h2>
+        <p>Serving Waterloo Region, Ontario, Canada.</p>
+        <p>Contact information coming soon.</p>
+      </div>
+      <img class="window" src="../img/mural-window.webp" width="712" height="972" loading="lazy" alt="Mural of a pink castle above a forest and lake, framed by a painted stone arch">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2015&ndash;2026 Nada Innovation</p>
+  <p><a href="../">All design options</a></p>
+</footer>
+
+<script src="../shared/zoom.js"></script>
+<script>
+  document.querySelectorAll('input[name=wall]').forEach((chip) => {
+    const paint = () => document.documentElement.style.setProperty('--wall', chip.value);
+    chip.addEventListener('change', paint);
+    if (chip.checked) paint();
+  });
+</script>
+</body>
+</html>

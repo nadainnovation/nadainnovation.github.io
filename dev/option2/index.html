@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Option 2: The Exhibition - Nada Innovation</title>
+<meta name="description" content="Design option 2 for Nada Innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="../shared/zoom.css" rel="stylesheet">
+<style>
+:root {
+  --green: #1d4a40; --plum: #5c2040; --blue: #1f3f63;
+  --entry: #e8ebec; --ink: #16201f;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --zoom-bg: #101615; --zoom-ink: #fff; --zoom-font: "Familjen Grotesk", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--entry); color: var(--ink); font: 400 1.0625rem/1.5 "Familjen Grotesk", system-ui, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: .95; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+/* Entrance: a pale wall with three doorways into the coloured rooms. */
+.entrance { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; gap: clamp(1.5rem, 4vh, 3rem); padding: clamp(1.25rem, 3vw, 2.5rem) var(--pad) 0; }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+.title h1 { font-size: clamp(3rem, 9vw, 8.5rem); }
+.title p { max-width: 24rem; font-size: 1.1875rem; }
+.doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 5vw, 5rem); align-items: stretch; min-height: 22rem; }
+.doors a { display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; }
+.doors strong { font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 2rem); letter-spacing: -.02em; padding-bottom: .6rem; }
+.doors a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.door { position: relative; overflow: hidden; background: var(--room); border: 10px solid #fff; border-bottom: 0; box-shadow: 0 0 0 1px #c5cbcc, inset 24px 0 40px -10px rgb(0 0 0 / .45); display: grid; place-items: center; }
+.door::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(rgb(0 0 0 / .28), rgb(0 0 0 / .12)); }
+.door img { width: 62%; max-height: 58%; object-fit: contain; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .45)); transition: transform .6s cubic-bezier(.2,.7,.2,1); margin-top: -12%; }
+.doors a:hover .door img { transform: scale(1.12); }
+
+/* Rooms: a coloured wall you walk along sideways. */
+.room { background: var(--room); color: #fff; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; position: relative; }
+.room-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 2rem; padding: clamp(1.5rem, 4vh, 3rem) var(--pad) 0; }
+.room-head h2 { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+.room-head p { max-width: 30rem; }
+.walk { display: flex; gap: .5rem; }
+.walk button { font: inherit; font-weight: 500; color: inherit; background: none; border: 1.5px solid; min-height: 44px; padding: .5rem 1.1rem; cursor: pointer; }
+.walk button:hover:not(:disabled) { background: #fff; color: var(--room); }
+.walk button:disabled { opacity: .4; cursor: default; }
+.hang { list-style: none; margin: 0; padding: clamp(1.5rem, 4vh, 3rem) var(--pad); display: flex; align-items: center; gap: clamp(2.5rem, 7vw, 7rem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .5) transparent; }
+.hang li { flex: none; display: grid; gap: 1.1rem; }
+.hang a { position: relative; }
+.hang a::before { content: ""; position: absolute; inset: -18% -14%; background: radial-gradient(closest-side, rgb(255 255 255 / .2), transparent); pointer-events: none; }
+.hang img { position: relative; height: min(var(--h), 56svh); width: auto; max-width: none; box-shadow: 0 2px 3px rgb(0 0 0 / .4), 0 18px 30px -8px rgb(0 0 0 / .55); }
+.hang .framed img { box-sizing: content-box; padding: 26px; background: #fff; outline: 8px solid #151515; outline-offset: 0; }
+.label { font-size: 1rem; line-height: 1.4; max-width: 19rem; }
+.label strong { display: block; font-weight: 600; }
+.floor { height: clamp(2.5rem, 7vh, 5rem); background: linear-gradient(rgb(0 0 0 / .34), rgb(0 0 0 / .16)); border-top: 8px solid rgb(255 255 255 / .16); }
+
+.exit { background: var(--entry); display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem clamp(1rem, 3vw, 3rem); padding: clamp(4rem, 10vw, 9rem) var(--pad); }
+.exit h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); margin-bottom: 1.25rem; }
+.exit p + p { margin-top: 1rem; }
+.about { grid-column: 1 / 8; font-size: 1.1875rem; } .about p { max-width: 38rem; }
+.contact { grid-column: 9 / -1; }
+footer { padding: 1.5rem var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; border-top: 1px solid #b9c1c2; }
+
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; gap: 0; min-height: 0; margin: 0 calc(var(--pad) * -1); }
+  .doors a { grid-template: "name art" minmax(9.5rem, 1fr) / 1fr 1fr; background: var(--room); color: #fff; align-items: center; padding-left: var(--pad); }
+  .doors strong { font-size: 1.5rem; padding: 0; }
+  .door { border: 0; box-shadow: none; height: 100%; background: none; } .door::after { display: none; }
+  .door img { max-height: 78%; width: 80%; margin: 0; }
+  .room { min-height: 0; }
+  .walk { display: none; }
+  .hang { gap: 2rem; align-items: center; padding-block: 2rem 2.5rem; }
+  .hang img { height: auto; width: min(var(--w, 74vw), 76vw); max-height: 56svh; object-fit: contain; }
+  .hang .framed img { padding: 16px; outline-width: 6px; margin: 6px; width: min(var(--w, 60vw), 62vw); }
+  .label { max-width: 74vw; }
+  .about, .contact { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="entrance" id="top">
+    <div class="title">
+      <h1>Nada Innovation</h1>
+      <p>Wall murals, interior design, paintings and sketches by Nada. Choose a room to walk into.</p>
+    </div>
+    <ul class="doors">
+      <li><a href="#murals" style="--room:var(--green)"><strong>Murals</strong><span class="door"><img src="../img/photo-13.webp" width="768" height="1024" alt="Mural of a pink castle above a forest and lake"></span></a></li>
+      <li><a href="#interiors" style="--room:var(--plum)"><strong>Interiors</strong><span class="door"><img src="../img/redrock-dining.webp" width="1600" height="1399" alt="Hand rendering of a restaurant with curved plum booths"></span></a></li>
+      <li><a href="#art" style="--room:var(--blue)"><strong>Paintings and sketches</strong><span class="door"><img src="../img/art-4.webp" width="366" height="591" alt="Painting of an ornate curved dagger in a decorated sheath"></span></a></li>
+    </ul>
+  </section>
+
+  <section class="room" id="murals" style="--room:var(--green)" aria-labelledby="h-murals">
+    <div class="room-head">
+      <div><h2 id="h-murals">Murals</h2></div>
+      <p>Hand-painted for children's rooms, daycares and restaurants. Pricing will be updated later.</p>
+      <div class="walk"><button type="button" data-dir="-1">Back</button><button type="button" data-dir="1">Walk on</button></div>
+    </div>
+    <ul class="hang" tabindex="0" aria-label="Murals, scrolls sideways">
+      <li><a data-zoom href="../img/photo-2.webp"><img style="--h:540px;--w:78vw" src="../img/photo-2.webp" width="1024" height="768" alt="Mural of two knights jousting on horseback below a distant castle and dragon"></a><p class="label"><strong>Jousting knights</strong>Wall mural</p></li>
+      <li><a data-zoom href="../img/photo-13.webp"><img style="--h:480px;--w:60vw" src="../img/photo-13.webp" width="768" height="1024" alt="Mural of a pink castle above a forest and lake, framed by a painted stone arch"></a><p class="label"><strong>Castle window</strong>Wall mural</p></li>
+      <li><a data-zoom href="../img/photo-9.webp"><img style="--h:460px;--w:78vw" src="../img/photo-9.webp" width="1024" height="768" loading="lazy" alt="Castle play structure with painted stonework and climbing vines"></a><p class="label"><strong>Castle play structure</strong>Painted stonework and vines</p></li>
+      <li><a data-zoom href="../img/photo-3.webp"><img style="--h:520px;--w:60vw" src="../img/photo-3.webp" width="768" height="1024" loading="lazy" alt="Mural of a tree with colorful hanging rings and parrots"></a><p class="label"><strong>Tree with parrots</strong>Wall mural</p></li>
+      <li><a data-zoom href="../img/photo-1.webp"><img style="--h:480px;--w:78vw" src="../img/photo-1.webp" width="1024" height="768" loading="lazy" alt="Mural of tall flowers and colorful dots above a bed"></a><p class="label"><strong>Tall flowers</strong>Wall mural</p></li>
+      <li><a data-zoom href="../img/photo-7.webp"><img style="--h:420px;--w:78vw" src="../img/photo-7.webp" width="1024" height="768" loading="lazy" alt="Playroom walls painted with colorful dots"></a><p class="label"><strong>Playroom dots</strong>Wall mural</p></li>
+    </ul>
+    <div class="floor"></div>
+  </section>
+
+  <section class="room" id="interiors" style="--room:var(--plum)" aria-labelledby="h-interiors">
+    <div class="room-head">
+      <div><h2 id="h-interiors">Interiors</h2></div>
+      <p>Restaurants, offices and homes, rendered by hand and by computer.</p>
+      <div class="walk"><button type="button" data-dir="-1">Back</button><button type="button" data-dir="1">Walk on</button></div>
+    </div>
+    <ul class="hang" tabindex="0" aria-label="Interiors, scrolls sideways">
+      <li><a data-zoom="Carlton Restaurant, main dining area" href="../img/carlton-dining.webp"><img style="--h:560px;--w:80vw" src="../img/carlton-dining.webp" width="1600" height="1090" loading="lazy" alt="Hand rendering of a restaurant dining room with columns, a coffered ceiling and a chandelier"></a><p class="label"><strong>Carlton Restaurant</strong>Main dining area. <a href="../../docs/CarltonRestaurant.pdf">All drawings (PDF, 5 MB)</a></p></li>
+      <li><a data-zoom="Carlton Restaurant, floor plan" href="../img/plan.webp"><img style="--h:460px;--w:70vw" src="../img/plan.webp" width="1900" height="1693" loading="lazy" alt="Hand-colored floor plan of a restaurant"></a><p class="label"><strong>Carlton Restaurant</strong>Floor plan</p></li>
+      <li><a data-zoom="The Red Rock Restaurant, dining area" href="../img/redrock-dining.webp"><img style="--h:560px;--w:78vw" src="../img/redrock-dining.webp" width="1600" height="1399" loading="lazy" alt="Hand rendering of a restaurant with curved plum booths and a view of red rocks"></a><p class="label"><strong>The Red Rock Restaurant</strong>Dining area. <a href="../../docs/TheRedRockRestaurant.pdf">All drawings (PDF, 3 MB)</a></p></li>
+      <li><a data-zoom="The Red Rock Restaurant, reception area" href="../img/redrock-reception.webp"><img style="--h:430px;--w:80vw" src="../img/redrock-reception.webp" width="1600" height="932" loading="lazy" alt="Hand rendering of a reception area with a crystal-covered column"></a><p class="label"><strong>The Red Rock Restaurant</strong>Reception area</p></li>
+      <li><a data-zoom="Classical Recording Company, library" href="../img/classical-library.webp"><img style="--h:500px;--w:80vw" src="../img/classical-library.webp" width="1600" height="951" loading="lazy" alt="Hand rendering of a glass-walled library with red armchairs"></a><p class="label"><strong>Classical Recording Company</strong>Library. <a href="../../docs/ClassicalRecordingCompany.pdf">All drawings (PDF, 3 MB)</a></p></li>
+      <li><a data-zoom="Computer rendering, living room" href="../img/revit-living.webp"><img style="--h:430px;--w:80vw" src="../img/revit-living.webp" width="1600" height="910" loading="lazy" alt="Computer rendering of a living room with a fireplace and long sofa"></a><p class="label"><strong>Living room</strong>Computer rendering. <a href="../../docs/RevitComputerRendering.pdf">All drawings (PDF, 2 MB)</a></p></li>
+    </ul>
+    <div class="floor"></div>
+  </section>
+
+  <section class="room" id="art" style="--room:var(--blue)" aria-labelledby="h-art">
+    <div class="room-head">
+      <div><h2 id="h-art">Paintings and sketches</h2></div>
+      <div class="walk"><button type="button" data-dir="-1">Back</button><button type="button" data-dir="1">Walk on</button></div>
+    </div>
+    <ul class="hang" tabindex="0" aria-label="Paintings and sketches, scrolls sideways">
+      <li><a data-zoom href="../img/art-2.webp"><img style="--h:500px;--w:66vw" src="../img/art-2.webp" width="502" height="622" loading="lazy" alt="Painting of boats in front of a waterfront town with a domed building"></a><p class="label"><strong>Boats at the waterfront</strong>Painting</p></li>
+      <li class="framed"><a data-zoom href="../img/art-7.webp"><img style="--h:400px;--w:56vw" src="../img/art-7.webp" width="346" height="484" loading="lazy" alt="Sketch of a woman wearing a feathered headdress"></a><p class="label"><strong>Woman in a headdress</strong>Sketch</p></li>
+      <li><a data-zoom href="../img/art-4.webp"><img style="--h:500px;--w:60vw" src="../img/art-4.webp" width="366" height="591" loading="lazy" alt="Painting of an ornate curved dagger in a decorated sheath"></a><p class="label"><strong>Curved dagger</strong>Painting</p></li>
+      <li><a data-zoom href="../img/art-6.webp"><img style="--h:230px;--w:52vw" src="../img/art-6.webp" width="207" height="216" loading="lazy" alt="Painting of a bright orange fish on a dark background"></a><p class="label"><strong>Orange fish</strong>Painting</p></li>
+      <li><a data-zoom href="../img/art-3.webp"><img style="--h:500px;--w:62vw" src="../img/art-3.webp" width="407" height="607" loading="lazy" alt="Painting of a mythical half-woman, half-deer figure among tropical leaves"></a><p class="label"><strong>Forest figure</strong>Painting</p></li>
+      <li class="framed"><a data-zoom href="../img/art-9.webp"><img style="--h:300px;--w:58vw" src="../img/art-9.webp" width="319" height="319" loading="lazy" alt="Sketch of a woman with long curly hair"></a><p class="label"><strong>Woman with curly hair</strong>Sketch</p></li>
+      <li><a data-zoom href="../img/art-12.webp"><img style="--h:480px;--w:70vw" src="../img/art-12.webp" width="554" height="622" loading="lazy" alt="Illustration of overlapping hands forming the shape of a brain"></a><p class="label"><strong>Hands</strong>Illustration</p></li>
+      <li class="framed"><a data-zoom href="../img/art-5.webp"><img style="--h:240px;--w:56vw" src="../img/art-5.webp" width="272" height="250" loading="lazy" alt="Sketch of a rose, an inkwell with quills and a handwritten scroll"></a><p class="label"><strong>Rose and inkwell</strong>Sketch</p></li>
+      <li><a data-zoom href="../img/art-1.webp"><img style="--h:500px;--w:62vw" src="../img/art-1.webp" width="458" height="638" loading="lazy" alt="Portrait of a baby wearing a crown of pink roses"></a><p class="label"><strong>Baby with roses</strong>Portrait</p></li>
+      <li class="framed"><a data-zoom href="../img/art-11.webp"><img style="--h:430px;--w:60vw" src="../img/art-11.webp" width="631" height="742" loading="lazy" alt="Illustration of a figure with a lighthouse for a head, reading a newspaper"></a><p class="label"><strong>Lighthouse reader</strong>Illustration</p></li>
+      <li class="framed"><a data-zoom href="../img/art-8.webp"><img style="--h:230px;--w:58vw" src="../img/art-8.webp" width="314" height="243" loading="lazy" alt="Still-life sketch of a cup, a knife and rounded shapes in a shallow dish"></a><p class="label"><strong>Still life</strong>Sketch</p></li>
+      <li class="framed"><a data-zoom href="../img/art-10.webp"><img style="--h:400px;--w:62vw" src="../img/art-10.webp" width="565" height="507" loading="lazy" alt="Black-and-white illustration of a head wrapped in words such as Media, Art and News"></a><p class="label"><strong>Head of words</strong>Illustration</p></li>
+    </ul>
+    <div class="floor"></div>
+  </section>
+
+  <section class="exit">
+    <div class="about" id="about">
+      <h2>About Nada</h2>
+      <p>I am a passionate and enthusiastic interior designer, and an artist who finds inspiration in many things around me.</p>
+      <p>Nine of my twelve projects received first place awards during my studies at The Art Institute of Phoenix, where I received my bachelor's degree in March 2012.</p>
+    </div>
+    <div class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Serving Waterloo Region, Ontario, Canada.</p>
+      <p>Contact information coming soon.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2015&ndash;2026 Nada Innovation</p>
+  <p><a href="#top">Back to the entrance</a></p>
+  <p><a href="../">All design options</a></p>
+</footer>
+<script src="../shared/zoom.js"></script>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.room').forEach((room) => {
+    const wall = room.querySelector('.hang');
+    const buttons = [...room.querySelectorAll('[data-dir]')];
+    const update = () => {
+      buttons[0].disabled = wall.scrollLeft < 8;
+      buttons[1].disabled = wall.scrollLeft > wall.scrollWidth - wall.clientWidth - 8;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => wall.scrollBy({
+      left: Number(b.dataset.dir) * wall.clientWidth * .7,
+      behavior: calm.matches ? 'auto' : 'smooth'
+    })));
+    wall.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    addEventListener('load', update);
+    update();
+  });
+</script>
+</body>
+</html>
